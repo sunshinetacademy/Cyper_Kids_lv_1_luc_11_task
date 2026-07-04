@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدريب المحاضرة 11: الأخلاقيات الرقمية والقانون الأساسي | حراس المستقبل الرقمي</title>
+    <style>
+        :root {
+            --primary: #4f46e5; --secondary: #6366f1; --accent: #8b5cf6;
+            --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
+            --bg: #F8F9FA; --card: #FFFFFF; --text: #1e293b; --text-light: #64748b;
+            --radius: 16px; --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --ethics: #dbeafe; --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px; margin: 0 auto; background: var(--card);
+            border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white; padding: 24px; text-align: center; position: relative;
+        }
+        /* 🖼️ مكان اللوجو: حط كود Base64 الخاص بشعار الأكاديمية هنا في src */
+        .logo-box {
+            width: 90px; height: 90px; background: rgba(255,255,255,0.25);
+            border-radius: 50%; margin: 0 auto 12px; display: flex;
+            align-items: center; justify-content: center; font-size: 36px;
+            border: 3px solid rgba(255,255,255,0.4); cursor: pointer; transition: 0.3s;
+        }
+        .logo-box:hover { transform: scale(1.05); background: rgba(255,255,255,0.35); }
+        .logo-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: none; }
+        h1 { font-size: 26px; margin-bottom: 6px; }
+        .subtitle { opacity: 0.95; font-size: 15px; }
+
+        .tabs {
+            display: flex; flex-wrap: wrap; gap: 8px; padding: 16px;
+            background: #f3e8ff; border-bottom: 1px solid #d8b4fe;
+        }
+        .tab-btn {
+            flex: 1; min-width: 140px; padding: 12px; border: none; background: white;
+            border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.25s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .tab-btn:hover { transform: translateY(-2px); }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--primary)); color: white;
+            box-shadow: 0 4px 12px rgba(139,92,246,0.3);
+        }
+
+        .content-area { padding: 24px; min-height: 450px; }
+        .section { display: none; animation: slideIn 0.4s ease; }
+        .section.active { display: block; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { margin-bottom: 16px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .desc { color: var(--text-light); margin-bottom: 20px; line-height: 1.6; }
+
+        .card {
+            background: #f8fafc; border: 2px solid #d8b4fe;
+            border-radius: 12px; padding: 18px; margin-bottom: 16px; transition: 0.2s;
+        }
+        .btn {
+            padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600;
+            cursor: pointer; transition: 0.2s;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(79,70,229,0.4); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: #f3e8ff; }
+
+        .feedback {
+            padding: 12px; border-radius: 8px; margin-top: 12px; font-weight: 500; display: none;
+        }
+        .feedback.success { background: #d4edda; color: #155724; display: block; }
+        .feedback.warning { background: #fff3cd; color: #856404; display: block; }
+        .feedback.error { background: #f8d7da; color: #721c24; display: block; }
+        .feedback.info { background: #e0e7ff; color: #1e40af; display: block; border-right: 4px solid var(--primary); }
+
+        .quiz-options { display: grid; gap: 10px; margin-top: 12px; }
+        .quiz-option {
+            padding: 14px; background: white; border: 2px solid #e2e8f0;
+            border-radius: 10px; cursor: pointer; transition: 0.2s;
+        }
+        .quiz-option:hover { border-color: var(--primary); background: #f8fafc; }
+        .quiz-option.selected { border-color: var(--primary); background: #eef2ff; }
+        .quiz-option.correct { border-color: var(--success); background: #d4edda; }
+        .quiz-option.wrong { border-color: var(--danger); background: #f8d7da; }
+
+        .quick-btns {
+            display: flex; gap: 20px; justify-content: center; margin-top: 24px;
+        }
+        .quick-btn {
+            flex: 1; padding: 20px; border: none; border-radius: 16px; font-size: 18px;
+            font-weight: bold; cursor: pointer; transition: 0.2s;
+        }
+        .quick-btn.yes { background: var(--success); color: white; }
+        .quick-btn.no { background: var(--danger); color: white; }
+        .quick-btn:hover { transform: scale(1.02); opacity: 0.9; }
+
+        .build-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .build-item {
+            padding: 16px; background: white; border-radius: 12px;
+            border: 2px dashed #cbd5e1; text-align: center; cursor: pointer; transition: 0.2s;
+        }
+        .build-item:hover { border-style: solid; border-color: var(--warning); }
+        .build-item.active {
+            background: #fef3c7; border-color: var(--warning); transform: translateY(-3px); box-shadow: 0 4px 12px rgba(245,158,11,0.2);
+        }
+        .build-icon { font-size: 2.2em; margin-bottom: 8px; }
+
+        .stats {
+            display: flex; justify-content: space-around; background: #f3e8ff;
+            padding: 16px; border-radius: 12px; margin-top: 20px;
+        }
+        .stat-box { text-align: center; }
+        .stat-box .num { font-size: 28px; font-weight: bold; color: var(--primary); }
+        .stat-box .label { font-size: 13px; color: var(--text-light); }
+
+        .checklist { list-style: none; padding: 0; }
+        .checklist li {
+            padding: 12px; background: white; border-radius: 10px; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 12px; font-size: 1em;
+            border: 2px solid #e2e8f0; transition: 0.2s; cursor: pointer;
+        }
+        .checklist li.checked { border-color: var(--success); background: #f0fdf4; }
+        .checklist li::before { content: '⚖️'; font-size: 1.2em; }
+        .checklist li.checked::before { content: '✅'; color: var(--success); }
+
+        .tip-card {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-right: 4px solid var(--warning);
+            padding: 14px; border-radius: 10px; margin: 12px 0; font-size: 1.05em;
+        }
+        .tip-card strong { color: #92400e; }
+
+        .content-list { display: grid; gap: 10px; margin-top: 12px; }
+        .content-item {
+            padding: 14px; background: white; border: 2px solid #e2e8f0;
+            border-radius: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        .content-item:hover { border-color: var(--primary); }
+        .content-item.ethical { border-color: var(--success); background: #d4edda; }
+        .content-item.unethical { border-color: var(--danger); background: #f8d7da; }
+
+        @media (max-width: 768px) {
+            .tabs { flex-direction: column; } .tab-btn { min-width: 100%; }
+            .quick-btns { flex-direction: column; gap: 12px; } 
+            .build-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <!-- 🖼️ مكان اللوجو: حط كود Base64 الخاص بشعار الأكاديمية هنا في src -->
+    <div class="logo-box" onclick="document.getElementById('logo-img').style.display='block'; this.style.background='none'">
+      <span>☀️</span>
+      <img id="logo-img" src="" alt="شعار الأكاديمية">
+    </div>
+    <h1> تدريب المحاضرة 11</h1>
+    <p class="subtitle">الأخلاقيات الرقمية والقانون الأساسي | آدم (13) & محمد (11)</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="detector">🔍 كاشف الأخلاقيات</button>
+    <button class="tab-btn" data-tab="principles">⚖️ فحص المبادئ</button>
+    <button class="tab-btn" data-tab="quiz">📝 اختبار المواطنة (15)</button>
+    <button class="tab-btn" data-tab="quick">⚡ رد الفعل السريع</button>
+    <button class="tab-btn" data-tab="charter">🤝 ميثاقك الرقمي</button>
+  </nav>
+
+  <main class="content-area">
+    
+    <!-- 🔍 القسم 1: كاشف المحتوى الأخلاقي -->
+    <section id="detector" class="section active">
+      <h2>🔍 كاشف المحتوى: أخلاقي ومسؤول أم لا؟</h2>
+      <p class="desc">اضغط على كل موقف لتحديد إذا كان يتوافق مع الأخلاقيات الرقمية أم لا:</p>
+      
+      <div class="card">
+        <div class="content-list" id="content-list">
+          <div class="content-item" onclick="checkContent(this, true)" data-tip="ذكر المصدر يحترم جهد المبدع ويجنبك مشاكل حقوق النشر">✅ نشر صورة فنان مع كتابة "تصميم: @اسم_الفنان" والطلب من الأصدقاء مشاهدته</div>
+          <div class="content-item" onclick="checkContent(this, false)" data-tip="مشاركة محادثات خاصة دون إذن انتهاك صريح للخصوصية وقد يكون غير قانوني">❌ نشر لقطة شاشة لمحادثة خاصة مع صديق عشان "الناس تتفرج على مشكلتنا"</div>
+          <div class="content-item" onclick="checkContent(this, true)" data-tip="التحقق من صحة الأخبار قبل النشر يوقف الإشاعات ويحمي المجتمع">✅ البحث عن مصدر رسمي قبل مشاركة خبر صادمة عن لعبة أو مشهور</div>
+          <div class="content-item" onclick="checkContent(this, false)" data-tip="السخرية من مظهر أو أداء شخص حتى لو كانت 'مزحة' تعتبر تنمر رقمي">❌ نشر 'ميم' مضحك يسخر من شكل أو أداء طالب في المدرسة</div>
+        </div>
+        <div id="content-feedback" class="feedback"></div>
+        <div id="content-tip" class="tip-card" style="display:none;"></div>
+      </div>
+
+      <div class="card" style="background: #fef3c7; border-color: var(--warning);">
+        <h3>💡 القاعدة الذهبية:</h3>
+        <p>قبل أي نشر، اسأل نفسك: <strong>"هل ده بيحترم غيري؟ هل ده حقيقي؟ هل ده هيفرحني بعد 10 سنين؟"</strong></p>
+      </div>
+    </section>
+
+    <!-- ⚖️ القسم 2: فحص المبادئ والقواعد -->
+    <section id="principles" class="section">
+      <h2>⚖️ المبادئ الأربعة والقانون الأساسي</h2>
+      <p class="desc">اختر المبادئ والقواعد الصحيحة التي تبني مواطنًا رقميًا واعيًا:</p>
+      
+      <div class="card">
+        <ul class="checklist" id="principles-list">
+          <li onclick="togglePrinciple(this)" data-correct="true" data-tip="الاحترام هو أساس أي تفاعل رقمي صحي وآمن">💙 الاحترام: تعامل مع غيرك كما تحب أن يعاملوك</li>
+          <li onclick="togglePrinciple(this)" data-correct="true" data-tip="المسؤولية تعني تحمل عواقب كلماتك وأفعالك الرقمية">🎯 المسؤولية: فكر مرتين قبل الضغط على 'نشر'</li>
+          <li onclick="togglePrinciple(this)" data-correct="false" data-tip="⚠️ هذا غير صحيح. الخصوصية حق أساسي، وانتهاكها مخالفة أخلاقية وقانونية">🚫 'الخصوصية على الإنترنت وهمية، فلا داعي لطلب الإذن'</li>
+          <li onclick="togglePrinciple(this)" data-correct="true" data-tip="النزاهة تعني الصدق وعدم انتحال الشخصيات أو نشر الأكاذيب">✨ النزاهة: انتقل الحقيقة، وانتحل شخصية أحد، وكن صادقًا</li>
+          <li onclick="togglePrinciple(this)" data-correct="true" data-tip="العدالة تعني الدفاع عن المظلوم ورفض التنمر بأي شكل">⚖️ العدالة: دافع عن اللي بيتنمر عليه، ومتشاركش في الظلم</li>
+          <li onclick="togglePrinciple(this)" data-correct="false" data-tip="⚠️ هذا خطر قانوني وأخلاقي. حقوق النشر محمية عالميًا، والانتهاك يعرضك للمساءلة">©️ 'كل حاجة على الإنترنت مجانية، فمفيش مشكلة في استخدامها بدون إذن'</li>
+        </ul>
+        <div id="principles-feedback" class="feedback"></div>
+        <div id="principles-tip" class="tip-card" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- 📝 القسم 3: اختبار المواطنة الرقمية -->
+    <section id="quiz" class="section">
+      <h2>📝 اختبار المواطنة الرقمية (15 سؤال)</h2>
+      <p class="desc">اختبر فهمك. <strong>الإجابات الصحيحة تظهر في أماكن عشوائية كل مرة!</strong></p>
+      
+      <div id="quiz-container">
+        <div class="card" id="quiz-card">
+          <h3 id="q-text">جاري تحميل السؤال...</h3>
+          <div class="quiz-options" id="q-options"></div>
+        </div>
+        <div class="feedback" id="q-feedback"></div>
+        <div id="q-explanation" class="feedback info" style="display:none;"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:16px;">
+          <button class="btn btn-outline" id="q-prev" disabled>السابق</button>
+          <span id="q-counter">سؤال 1 / 15</span>
+          <button class="btn btn-primary" id="q-next" disabled>التالي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⚡ القسم 4: رد الفعل السريع -->
+    <section id="quick" class="section">
+      <h2>⚡ رد الفعل السريع (مسؤول ✅ / غير مسؤول ⛔)</h2>
+      <p class="desc">ستظهر جملة عن موقف رقمي. <strong>الإجابات عشوائية وغير متوقعة!</strong> اختر فورًا.</p>
+      
+      <div class="card" style="text-align:center; padding:30px; font-size:20px; font-weight:bold; background:#fff; border-radius:16px;" id="quick-q">
+        اضغط "ابدأ" لتفعيل الوضع الأخلاقي
+      </div>
+      
+      <div class="quick-btns">
+        <button class="quick-btn yes" onclick="answerQuick(true)">✅ مسؤول / أوافق</button>
+        <button class="quick-btn no" onclick="answerQuick(false)">⛔ غير مسؤول / أرفض</button>
+      </div>
+      <div class="feedback" id="quick-feedback"></div>
+      <div id="quick-explanation" class="feedback info" style="display:none;"></div>
+      <div class="stats">
+        <div class="stat-box"><div class="num" id="quick-correct">0</div><div class="label">إجابات صحيحة</div></div>
+        <div class="stat-box"><div class="num" id="quick-speed">0s</div><div class="label">متوسط السرعة</div></div>
+        <button class="btn btn-primary" onclick="startQuick()" style="padding:10px 24px;">🔄 إعادة</button>
+      </div>
+    </section>
+
+    <!-- 🤝 القسم 5: ميثاقك الرقمي -->
+    <section id="charter" class="section">
+      <h2>🤝 ابنِ ميثاقك الرقمي الشخصي</h2>
+      <p class="desc">اختر 5 وعود عشان تكتب ميثاق شرفك كمواطن رقمي واعٍ:</p>
+      
+      <div class="build-grid" id="charter-items">
+        <div class="build-item" data-id="1" data-tip="الخصوصية خط أحمر. طلب الإذن يعكس نضجك واحترامك للآخرين">🔒 أحترم خصوصية الآخرين وأطلب إذنهم قبل النشر</div>
+        <div class="build-item" data-id="2" data-tip="الأخبار الكاذبة تنتشر أسرع من الحقيقية. التحقق مسؤوليتي">🔍 أتأكد من صحة المعلومة قبل مشاركتها</div>
+        <div class="build-item" data-id="3" data-tip="الإبداع يستحق الحماية. ذكر المصدر يعزز الثقة ويحمي الحقوق">©️ أحترم حقوق النشر وأذكر مصدر أي محتوى أستخدمه</div>
+        <div class="build-item" data-id="4" data-tip="الصمت أمام الظلم مشاركة فيه. التبليغ يحمي المجتمع">🚫 أبلغ عن التنمر أو المحتوى الضار فورًا</div>
+        <div class="build-item" data-id="5" data-tip="الكلمات الرقمية تترك أثرًا أبدي. التروي يحمي سمعتك وعلاقاتك">🧘 أفكر مليًا قبل الكتابة أو الرد في لحظات الغضب</div>
+        <div class="build-item" data-id="6" data-tip="الاختلاف لا يعني الخطأ. النقاش الراقي يبني المعرفة">🤝 أتعامل باحترام مع الآراء المختلفة وأتجنب الهجوم الشخصي</div>
+        <div class="build-item" data-id="7" data-tip="الأخلاق ليست قيودًا، بل درع يحميك في العالم الرقمي">🛡️ أكون قدوة إيجابية في مجتمعي الرقمي</div>
+      </div>
+      
+      <div id="charter-tip" class="tip-card" style="margin-top:15px; display:none;"></div>
+      
+      <div id="charter-result" style="margin-top:20px; text-align:center; display:none;">
+        <div class="card" style="background:linear-gradient(135deg, var(--primary), var(--accent)); color:#fff; font-size:20px; font-weight:bold; padding:20px; border-radius:16px; border: 3px dashed #fef3c7;">
+          🎉 ميثاقك الرقمي مكتمل!<br>
+          <span style="font-size:0.7em; font-weight:normal; display:block; margin-top:5px;">"أعد أن أستخدم الإنترنت بمسؤولية، أحترم غيري، أحمي خصوصيتي، وأكون صوتًا للإيجابية."</span>
+          <span style="font-size:14px; font-weight:bold; display:block; margin-top:8px;">أنت الآن مواطن رقمي معتمد 🏆</span>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px; background: linear-gradient(135deg, var(--success), #059669);" onclick="alert('تم حفظ ميثاقك الرقمي! التزم به في كل تفاعل رقمي 🌍')">📜 اعتماد الميثاق</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // 📌 إدارة التنقل بين الأقسام
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // 🔍 1. كاشف الأخلاقيات
+  function checkContent(element, isEthical) {
+    const tip = element.dataset.tip;
+    element.classList.toggle(isEthical ? 'ethical' : 'unethical');
+    
+    const tipBox = document.getElementById('content-tip');
+    tipBox.textContent = `💡 ${tip}`;
+    tipBox.style.display = 'block';
+    
+    const allItems = document.querySelectorAll('#content-list .content-item');
+    const checkedCount = Array.from(allItems).filter(c => c.classList.contains('ethical') || c.classList.contains('unethical')).length;
+    const ethicalCount = Array.from(allItems).filter(c => c.classList.contains('ethical')).length;
+    
+    const feedback = document.getElementById('content-feedback');
+    if (checkedCount < 4) {
+      feedback.className = 'feedback warning';
+      feedback.textContent = `💡 اختار كل المواقف (${checkedCount}/4)`;
+    } else {
+      if (ethicalCount === 2) {
+        feedback.className = 'feedback success';
+        feedback.textContent = `🎉 ممتاز! فرّقت صح بين 2 موقف أخلاقي و2 غير مسؤول!`;
+      } else {
+        feedback.className = 'feedback error';
+        feedback.textContent = `⚠️ فيه خطأ. تذكر: الأخلاق الرقمية تقوم على الاحترام، التحقق، وحقوق الغير.`;
+      }
+    }
+  }
+
+  // ⚖️ 2. فحص المبادئ
+  function togglePrinciple(element) {
+    const tip = element.dataset.tip;
+    const isCorrect = element.dataset.correct === 'true';
+    element.classList.toggle('checked');
+    
+    const tipBox = document.getElementById('principles-tip');
+    if (element.classList.contains('checked')) {
+      tipBox.textContent = `💡 ${tip}`;
+      tipBox.style.display = 'block';
+    }
+    
+    const allItems = document.querySelectorAll('#principles-list li');
+    const checkedCorrect = Array.from(allItems).filter(p => p.classList.contains('checked') && p.dataset.correct === 'true').length;
+    const checkedWrong = Array.from(allItems).filter(p => p.classList.contains('checked') && p.dataset.correct === 'false').length;
+    
+    const feedback = document.getElementById('principles-feedback');
+    if (checkedWrong > 0) {
+      feedback.className = 'feedback error';
+      feedback.textContent = `⚠️ اخترت مبدأ غير صحيح بيضر المجتمع أو ينتهك القانون.`;
+    } else if (checkedCorrect >= 4) {
+      feedback.className = 'feedback success';
+      feedback.textContent = `🎉 ممتاز! اخترت ${checkedCorrect} مبادئ صحيحة. وعيك الأخلاقي عالي!`;
+    } else {
+      feedback.className = 'feedback warning';
+      feedback.textContent = `💡 حاول تكمل: اختر 4 مبادئ أساسية من القائمة.`;
+    }
+  }
+
+  // 📝 3. بنك الأسئلة (15 سؤال) - خلط الخيارات عشوائيًا
+  const quizData = [
+    { q: "ما هو التعريف الصحيح للأخلاقيات الرقمية؟", opts: ["قوانين تمنعك من استخدام الإنترنت", "مبادئ توجهك لاستخدام التكنولوجيا بمسؤولية واحترام", "طريقة لتسريع الإنترنت", "برنامج مضاد فيروسات"], ans: 1, explanation: "الأخلاقيات الرقمية هي بوصلة سلوكية، ليست قيودًا. هدفها حماية الفرد والمجتمع." },
+    { q: "ليه مهم أطلب إذن قبل نشر صورة لصديق؟", opts: ["عشان الصورة تبقى أحسن", "عشان الخصوصية حق أساسي، والنشر دون إذن انتهاك أخلاقي وقانوني", "عشان أتعرف على كام واحد هيعجبني", "مش مهم طالما الصورة حلوة"], ans: 1, explanation: "الصورة جزء من هوية الشخص. الموافقة تعكس احترامك لحدوده الرقمية." },
+    { q: "إيه الفرق بين حرية التعبير والتنمر الرقمي؟", opts: ["مفيش فرق", "حرية التعبير تحترم الفكرة وتنتقدها بأدلة، التنمر يهاجم الشخص ويسخر منه", "التنمر أحسن عشان الناس تتعلم", "حرية التعبير تعني أقول أي حاجة من غير مسؤولية"], ans: 1, explanation: "الحرية تنتهي عند بداية حقوق الآخرين. النقد البنّاء يختلف عن الهجوم الشخصي." },
+    { q: "هل 'كل حاجة على الإنترنت مجانية' تعني إني أقدر أستخدمها من غير إذن؟", opts: ["أيوه طبعًا", "لا، المجاني مش معناه من غير حقوق. المحتوى محمي بحقوق النشر", "مش مهم طالما محدش شافني", "أستخدمها وأحذفها بعدين"], ans: 1, explanation: "حقوق النشر قانونية وأخلاقية. الانتهاك قد يعرضك للمساءلة ويضر المبدع." },
+    { q: "إيه التصرف الصحيح لو شفت خبر صادم على السوشيال ميديا؟", opts: ["أنشره فورًا عشان الناس تعرف", "أتأكد من مصدر رسمي قبل المشاركة", "أعلق عليه بسخرية", "أتجاهله نهائيًا"], ans: 1, explanation: "نشر الأكاذيب أو غير المؤكد يساهم في نشر الذعر والتضليل. التحقق مسؤولية مدنية." },
+    { q: "ليه التبليغ عن التنمر واجب أخلاقي؟", opts: ["عشان أتفرج", "عشان الصمت قدام الظلم مشاركة فيه، والتبليغ يحمي الضحية والمجتمع", "عشان أكون محبوب", "عشان أزيد متابعيني"], ans: 1, explanation: "المواطنة الرقمية الفاعلة تتطلب التدخل الإيجابي لحماية الضعيف." },
+    { q: "ما هو مبدأ 'النزاهة الرقمية'؟", opts: ["أخبي عيوبي على الإنترنت", "أكون صادقًا، أمتنحلش شخصية غيرك، وأنقل الحقيقة بدقة", "أستخدم أسماء وهمية دايما", "أنشر صور محررة عشان أبقى أحسن"], ans: 1, explanation: "النزاهة تعني المصداقية. الثقة الرقمية تُبنى على الصدق والشفافية." },
+    { q: "لو حد اختلف معاك في رأي، إيه الرد المسؤول؟", opts: ["أهجم عليه شخصيًا", "أناقش الفكرة بأدلة وأحترم رأيه المختلف", "أبلّغ عنه فورًا", "أحذف حسابي عشان أتجنبه"], ans: 1, explanation: "الاختلاف إثراء للنقاش. الاحترام المتبادل يحول الخلاف لفرصة تعلم." },
+    { q: "إيه معنى 'المسؤولية الرقمية'؟", opts: ["أحمل كل حاجة على الإنترنت", "أتحمل عواقب تفاعلاتي، وأفكر قبل النشر، وأحمي بياناتي وبيانات غيري", "أستخدم الإنترنت 24 ساعة", "أصدق أي حاجة أشوفها"], ans: 1, explanation: "المسؤولية تعني الوعي بالعواقب. كل ضغطة لها أثر حقيقي." },
+    { q: "هل من الأخلاقي استخدام حساب شخصي لشخص تاني من غير إذنه؟", opts: ["أيوه طالما صديقي", "لا، ده انتهاك للخصوصية وقد يكون سرقة رقمية", "مش مهم لو مفيش حاجة مهمة", "أستخدمه وأغير كلمة السر"], ans: 1, explanation: "حسابك هويتك الرقمية. الدخول غير المصرح به خرق للثقة والقانون." },
+    { q: "إيه أفضل طريقة لاستخدام صورة فنان في مشروع مدرسي؟", opts: ["أحملها وأنشرها كأنها لي", "أطلب إذنًا أو أستخدم صورًا مرخصة، وأذكر المصدر بوضوح", "أعدل عليها شويه عشان محدش يعرف", "ماستخدمش صور نهائيًا"], ans: 1, explanation: "الاعتراف بالجهد الإبداعي يحترم القانون ويعزز النزاهة الأكاديمية." },
+    { q: "ليه السخرية من شكل أو عرق أو دين شخص تعتبر جريمة رقمية؟", opts: ["عشان الناس تزعل", "عشان القانون يحمي الكرامة الإنسانية، والسخرية تنتمي للتنمر والتمييز", "عشان الإنترنت بيحب اللطف", "مش جريمة دي مجرد مزحة"], ans: 1, explanation: "الكرامة الإنسانية خط أحمر عالميًا. المزحة تتوقف عند إيذاء الآخر." },
+    { q: "إزاي تساهم في بيئة رقمية إيجابية؟", opts: ["أنتقد كل حاجة بقسوة", "أشارك محتوى مفيد، أحترم الآخرين، وأبلغ عن الضار", "أعزل نفسي عن الناس", "أشارك الإشاعات عشان أبقى مشهور"], ans: 1, explanation: "الإيجابية الرقمية اختيار يومي. أفعالك تبني سمعة المجتمع الرقمي." },
+    { q: "ما دورك لو لقيت مجموعة بتنشر أكاذيب عن مدرسة أو شخص؟", opts: ["أشارك عشان أضحك", "أتجاهل أو أبلغ رسميًا، ومتشاركش التضليل", "أرد عليهم بشتم", "أحفظ اللقطات عشان أضحك بعدين"], ans: 1, explanation: "مشاركة الكذب تضليل متعمد. التبليغ والصمت الذكي أحيانًا أأمن من المشاركة." },
+    { q: "إيه الرسالة الأساسية للأخلاقيات الرقمية؟", opts: ["الإنترنت منطقة بلا قوانين", "استخدم حريتك بمسؤولية، احترم حقوق الغير، وكن قدوة إيجابية", "افعل ما يحلو لك من غير حسيب", "الأخلاق قديمة ومفيش فايدة منها أونلاين"], ans: 1, explanation: "الحرية الحقيقية مقترنة بالمسؤولية. الإنترنت امتداد للعالم الواقعي، وليس منطقة استثناء." }
+  ];
+
+  let currentQ = 0, shuffledQ = [], score = 0;
+  
+  function shuffleOptionsWithAnswer(question) {
+    let options = question.opts.map((opt, idx) => ({ text: opt, isCorrect: idx === question.ans }));
+    for (let i = options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [options[i], options[j]] = [options[j], options[i]];
+    }
+    return { shuffledOpts: options.map(opt => opt.text), correctIndex: options.findIndex(opt => opt.isCorrect) };
+  }
+  
+  function initQuiz() {
+    shuffledQ = [...quizData].sort(() => Math.random() - 0.5);
+    currentQ = 0; score = 0; renderQ();
+  }
+  function renderQ() {
+    if(currentQ >= shuffledQ.length) {
+      document.getElementById('quiz-card').innerHTML = `<h3>🎉 انتهى الاختبار! نتيجتك: ${score}/15</h3><p>أنت مواطن رقمي واعٍ ومسؤول! 🌍</p>`;
+      document.getElementById('q-counter').textContent = ''; return;
+    }
+    const originalQ = shuffledQ[currentQ];
+    const { shuffledOpts, correctIndex } = shuffleOptionsWithAnswer(originalQ);
+    
+    document.getElementById('q-text').textContent = originalQ.q;
+    const optsDiv = document.getElementById('q-options'); optsDiv.innerHTML = '';
+    shuffledOpts.forEach((opt, i) => {
+      const btn = document.createElement('div'); btn.className = 'quiz-option';
+      btn.textContent = opt; btn.onclick = () => selectAnswer(i, correctIndex, btn, originalQ.explanation); optsDiv.appendChild(btn);
+    });
+    document.getElementById('q-counter').textContent = `سؤال ${currentQ + 1} / ${shuffledQ.length}`;
+    document.getElementById('q-prev').disabled = currentQ === 0;
+    document.getElementById('q-next').disabled = true;
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-explanation').style.display = 'none';
+  }
+  function selectAnswer(selected, correct, btn, explanation) {
+    document.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+    btn.classList.add('selected'); const fb = document.getElementById('q-feedback'); const exp = document.getElementById('q-explanation');
+    if(selected === correct) {
+      btn.classList.add('correct'); fb.className = 'feedback success'; fb.textContent = '✅ إجابة صحيحة! أحسنت.';
+      exp.textContent = `💡 ${explanation}`; score++;
+    } else {
+      btn.classList.add('wrong'); document.querySelectorAll('.quiz-option')[correct].classList.add('correct');
+      fb.className = 'feedback error'; fb.textContent = '❌ إجابة خاطئة. راجع الشرح.';
+      exp.textContent = `💡 ${explanation}`;
+    }
+    fb.style.display = 'block'; exp.style.display = 'block';
+    document.getElementById('q-next').disabled = false;
+  }
+  document.getElementById('q-prev').onclick = () => { if(currentQ > 0) { currentQ--; renderQ(); } };
+  document.getElementById('q-next').onclick = () => { currentQ++; renderQ(); };
+  initQuiz();
+
+  // ⚡ 4. رد الفعل السريع - إجابات عشوائية غير متوقعة
+  const quickBaseData = [
+    { q: "أطلب إذن صديقي قبل أنشر صورة جمعته معاه.", correctAns: true, explanation: "طلب الإذن يعكس احترامك لخصوصيته وحدوده الرقمية." },
+    { q: "أنشر لقطة شاشة لمحادثة خاصة عشان 'الناس تفهم الحقيقة'.", correctAns: false, explanation: "المحادثات الخاصة ملك لأطرافها. نشرها انتهاك صريح للثقة والخصوصية." },
+    { q: "أتأكد من مصدر خبر صادمة قبل ما أضغط 'مشاركة'.", correctAns: true, explanation: "التحقق يوقف انتشار الإشاعات ويحمي المجتمع من الذعر." },
+    { q: "أرد على منتقد برأي مختلف بشتم أو سخرية.", correctAns: false, explanation: "الهجوم الشخصي لا يثبت صحة الرأي. النقاش الراقي أساس الحرية المسؤولة." },
+    { q: "أذكر اسم المصور أو المصمم لما أستخدم رسمته في فيديو يوتيوب.", correctAns: true, explanation: "ذكر المصدر احترام لحقوق النشر ودعم للإبداع." },
+    { q: "أشارك أخبار عن مشهور أو لعبة من غير ما أتأكد من موقع رسمي.", correctAns: false, explanation: "نشر غير المؤكد تضليل. التحقق مسؤولية مدنية قبل المشاركة." },
+    { q: "أبلغ عن تعليق تنمر على زميلي في مجموعة لعبة أو مدرسة.", correctAns: true, explanation: "التبليغ يحمي الضحية ويساهم في تنظيف البيئة الرقمية." },
+    { q: "أنتحل شخصية مسؤول لعبة عشان أهدد لاعب تاني.", correctAns: false, explanation: "انتحال الشخصيات خداع وقد يكون جريمة انتحال أو تهديد إلكتروني." },
+    { q: "أستخدم صورة من الإنترنت في بحث مدرسي وأكتب المصدر تحتها بوضوح.", correctAns: true, explanation: "الاستخدام الأكاديمي المشروع يتطلب النزاهة والإشارة للمصدر الأصلي." },
+    { q: "أهجم على شكل أو عرق شخص في التعليقات عشان 'أمزح'.", correctAns: false, explanation: "المزحة تتوقف عند إيذاء الآخر. السخرية من الهوية تنتمي للتنمر وتمييز." }
+  ];
+  
+  let qIdx = 0, qCorrect = 0, qStartTime = 0, qTotalTime = 0, qCount = 0;
+  let quickQuestions = [];
+  
+  function prepareQuickQuestions() { quickQuestions = [...quickBaseData].sort(() => Math.random() - 0.5); }
+  
+  function startQuick() {
+    qIdx = 0; qCorrect = 0; qTotalTime = 0; qCount = 0;
+    document.getElementById('quick-correct').textContent = '0';
+    document.getElementById('quick-speed').textContent = '0s';
+    prepareQuickQuestions(); loadQuickQ();
+  }
+  function loadQuickQ() {
+    if(qIdx >= quickQuestions.length) {
+      document.getElementById('quick-q').textContent = `🏁 انتهى! إجابات صحيحة: ${qCorrect}/${quickQuestions.length}`;
+      document.getElementById('quick-feedback').style.display = 'none';
+      document.getElementById('quick-explanation').style.display = 'none';
+      return;
+    }
+    document.getElementById('quick-q').textContent = quickQuestions[qIdx].q;
+    document.getElementById('quick-feedback').style.display = 'none';
+    document.getElementById('quick-explanation').style.display = 'none';
+    qStartTime = Date.now();
+  }
+  function answerQuick(userAns) {
+    const q = quickQuestions[qIdx]; const real = q.correctAns;
+    const fb = document.getElementById('quick-feedback'); const exp = document.getElementById('quick-explanation');
+    const time = (Date.now() - qStartTime) / 1000; qTotalTime += time; qCount++;
+    if(userAns === real) { qCorrect++; fb.className = 'feedback success'; fb.textContent = `✅ قرار مسؤول وأخلاقي! (${time.toFixed(1)}ث)`; exp.textContent = `💡 ${q.explanation}`; }
+    else { fb.className = 'feedback error'; fb.textContent = `⚠️ سلوك غير مسؤول. القرار الصحيح: ${real ? 'مسؤول/موافق' : 'غير مسؤول/رفض'}`; exp.textContent = `💡 ${q.explanation}`; }
+    fb.style.display = 'block'; exp.style.display = 'block';
+    document.getElementById('quick-correct').textContent = qCorrect;
+    document.getElementById('quick-speed').textContent = `${(qTotalTime/qCount).toFixed(1)}s`;
+    setTimeout(() => { qIdx++; loadQuickQ(); }, 2000);
+  }
+  startQuick();
+
+  // 🤝 5. ميثاقك الرقمي
+  const charterItems = document.querySelectorAll('.build-item');
+  let activeCharter = new Set();
+  charterItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const id = item.dataset.id; const tip = item.dataset.tip; const tipBox = document.getElementById('charter-tip');
+      if(activeCharter.has(id)) { activeCharter.delete(id); item.classList.remove('active'); tipBox.style.display = 'none'; }
+      else { activeCharter.add(id); item.classList.add('active'); tipBox.textContent = `💡 ${tip}`; tipBox.style.display = 'block'; }
+      document.getElementById('charter-result').style.display = activeCharter.size >= 5 ? 'block' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
